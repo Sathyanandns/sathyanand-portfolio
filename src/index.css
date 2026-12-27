@@ -1732,16 +1732,23 @@ button {
 
   .hero-actions {
     width: 100%;
-    justify-content: flex-start;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .hero-actions .btn {
-    flex: 0 1 auto;
+    width: 100%;
+    justify-content: center;
   }
 
   .hero-media-col {
-    align-items: flex-start;
+    align-items: center;
     gap: var(--space-3);
+  }
+
+  .hero-image-wrapper {
+    width: 100%;
+    justify-content: center;
   }
 
   .hero-image-container {

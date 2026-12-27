@@ -4,7 +4,7 @@ import { getMatchingProjects } from '../utils/skillMatch';
 import { Cloud, Brain, Database, Layers, ArrowDown, X } from 'lucide-react';
 
 interface SkillHub {
-  id: 'Cloud' | 'ML' | 'Data';
+  id: 'Cloud' | 'ML' | 'Data & Tools';
   label: string;
   subtitle: string;
   icon: React.ReactNode;
@@ -46,8 +46,8 @@ const SKILL_HUBS: SkillHub[] = [
     ],
   },
   {
-    id: 'Data',
-    label: 'Data',
+    id: 'Data & Tools',
+    label: 'Data & Tools',
     subtitle: 'ETL Pipelines, APIs & Engineering Tools',
     icon: <Database size={18} />,
     skills: [
@@ -104,7 +104,7 @@ export default function Skills({ selectedSkill, onSelectSkill }: Props) {
           </span>
           <h2 className="section-title">Interactive Skill Node Map</h2>
           <p className="section-subtitle">
-            Grouped across Cloud, ML, and Data — select any skill node to highlight matching projects below.
+            Grouped across Cloud, ML, and Data &amp; Tools — select any skill node to highlight matching projects below.
           </p>
         </div>
 

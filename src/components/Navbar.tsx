@@ -23,55 +23,91 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: P
   const [activeSection, setActiveSection] = useState('home');
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  // IntersectionObserver for active section highlighting + bottom-of-page fallback
+  // Track visible section reliably even as lazy-loaded sections (Skills, Projects, Education, Contact) mount dynamically
   useEffect(() => {
     const sectionIds = navLinks.map((l) => l.href.slice(1));
-    const elements: HTMLElement[] = [];
+    const observed = new Set<Element>();
+    let intersectionRatios = new Map<string, number>();
+
+    const updateActiveFromViewport = () => {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight > window.innerHeight && scrollBottom >= docHeight - 40) {
+        setActiveSection('contact');
+        return;
+      }
+
+      // Prefer section overlapping top reading anchor (~28% down the viewport)
+      const anchorY = window.innerHeight * 0.28;
+      let matchedId: string | null = null;
+      let bestScore = -Infinity;
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= anchorY && rect.bottom >= anchorY) {
+          matchedId = id;
+          break;
+        }
+        const ratio = intersectionRatios.get(id) ?? 0;
+        const distPenalty = Math.abs(rect.top - anchorY) * 0.001;
+        const score = ratio - distPenalty;
+        if (score > bestScore && rect.bottom > 64 && rect.top < window.innerHeight) {
+          bestScore = score;
+          matchedId = id;
+        }
+      }
+
+      if (matchedId) {
+        setActiveSection(matchedId);
+      }
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
+          intersectionRatios.set(entry.target.id, entry.intersectionRatio);
         }
+        updateActiveFromViewport();
       },
       {
-        rootMargin: '-25% 0px -65% 0px',
-        threshold: [0, 0.2],
+        rootMargin: '-64px 0px -20% 0px',
+        threshold: [0, 0.1, 0.25, 0.5, 0.75],
       }
     );
 
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) {
-        observer.observe(el);
-        elements.push(el);
+    const attachSections = () => {
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && !observed.has(el)) {
+          observer.observe(el);
+          observed.add(el);
+        }
       }
-    });
-
-    return () => {
-      elements.forEach((el) => observer.unobserve(el));
     };
-  }, []);
 
-  // Passive scroll listener for navbar background, progress bar & bottom highlight
-  useEffect(() => {
+    attachSections();
+
+    // Watch main content for lazy-loaded Suspense sections mounting into DOM
+    const mainEl = document.getElementById('main-content') || document.body;
+    const mutationObserver = new MutationObserver(() => {
+      attachSections();
+      updateActiveFromViewport();
+    });
+    mutationObserver.observe(mainEl, { childList: true, subtree: true });
+
     let ticking = false;
-
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           setScrolled(window.scrollY > 20);
-
           const docHeight = document.documentElement.scrollHeight - window.innerHeight;
           if (docHeight > 0) {
             const current = (window.scrollY / docHeight) * 100;
             setScrollProgress(Math.min(100, Math.max(0, current)));
-            if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
-              setActiveSection('contact');
-            }
           }
+          updateActiveFromViewport();
           ticking = false;
         });
         ticking = true;
@@ -81,7 +117,11 @@ export default function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: P
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      observer.disconnect();
+      mutationObserver.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   // Close mobile menu on Escape key

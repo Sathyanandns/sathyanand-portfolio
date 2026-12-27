@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useInView } from '../hooks/useInView';
 import { projects, type Project, type ProjectCategory } from '../data/projects';
-import { doesProjectMatchSkill, getMatchingProjects } from '../utils/skillMatch';
+import { doesProjectMatchSkill, doesTechTagMatchSkill, getMatchingProjects } from '../utils/skillMatch';
 import ProjectModal from './ProjectModal';
 import { FolderOpen, Star, ExternalLink, X, Sparkles } from 'lucide-react';
 import { GithubIcon } from './Icons';
@@ -133,9 +133,7 @@ function ProjectCardItem({
           <span
             key={tech}
             className={`tech-badge ${
-              selectedSkill && tech.toLowerCase().includes(selectedSkill.toLowerCase())
-                ? 'tech-badge-highlighted'
-                : ''
+              doesTechTagMatchSkill(tech, selectedSkill) ? 'tech-badge-highlighted' : ''
             }`}
           >
             {tech}

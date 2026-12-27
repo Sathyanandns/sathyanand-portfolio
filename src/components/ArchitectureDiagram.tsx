@@ -7,35 +7,54 @@ interface Props {
 interface DiagramStage {
   step: string;
   title: string;
-  subtitle: string;
+  mappedSublabel?: string;
+}
+
+function wrapLines(text: string, maxCharsPerLine = 22): string[] {
+  const words = text.split(/\s+/);
+  const lines: string[] = [];
+  let current = '';
+
+  for (const word of words) {
+    if (!current) {
+      current = word;
+    } else if (`${current} ${word}`.length <= maxCharsPerLine) {
+      current = `${current} ${word}`;
+    } else {
+      lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
 }
 
 function deriveStages(project: Project): DiagramStage[] {
+  // Pipeline steps come directly from project.pipeline (no technology sublabel unless explicitly mapped)
   if (project.pipeline && project.pipeline.length > 0) {
     return project.pipeline.slice(0, 6).map((stepName, index) => ({
       step: String(index + 1).padStart(2, '0'),
-      title: stepName.length > 26 ? stepName.slice(0, 24) + '…' : stepName,
-      subtitle: project.technologies[index] || project.category,
+      title: stepName,
     }));
   }
 
+  // Architecture components for ml-aws-deployment map directly to known steps in project.architecture
   if (project.id === 'ml-aws-deployment') {
     return [
-      { step: '01', title: 'Client Request', subtitle: 'HTTPS REST Call' },
-      { step: '02', title: 'Nginx / Gunicorn', subtitle: 'Reverse Proxy' },
-      { step: '03', title: 'EC2 + Flask API', subtitle: 'Inference Compute' },
-      { step: '04', title: 'Amazon S3', subtitle: 'Model Artifacts' },
-      { step: '05', title: 'AWS IAM Role', subtitle: 'Least-Privilege' },
+      { step: '01', title: 'Client Request', mappedSublabel: 'HTTPS REST API' },
+      { step: '02', title: 'Nginx / Gunicorn', mappedSublabel: 'Reverse Proxy' },
+      { step: '03', title: 'EC2 Compute', mappedSublabel: 'Flask ML Service' },
+      { step: '04', title: 'Amazon S3', mappedSublabel: 'Model Artifacts' },
+      { step: '05', title: 'IAM Role & VPC', mappedSublabel: 'Least-Privilege' },
     ];
   }
 
-  // Fallback derived strictly from project category + real technologies
-  const techs = project.technologies;
+  // Other projects: wrap cleanly across summary stages from actual project data
   return [
-    { step: '01', title: 'Input Layer', subtitle: techs[0] || project.category },
-    { step: '02', title: project.shortTitle, subtitle: techs[1] || 'Core Logic' },
-    { step: '03', title: 'Processing', subtitle: techs[2] || 'Validation' },
-    { step: '04', title: 'Output State', subtitle: project.metric?.value || 'Verified Result' },
+    { step: '01', title: 'Problem Scope' },
+    { step: '02', title: project.shortTitle },
+    { step: '03', title: project.category === 'AWS' ? 'Cloud Config' : 'Implementation' },
+    { step: '04', title: project.metric?.value || 'Outcome' },
   ];
 }
 
@@ -44,12 +63,12 @@ export default function ArchitectureDiagram({ project }: Props) {
   const cols = stages.length <= 4 ? stages.length : 3;
   const rows = Math.ceil(stages.length / cols);
 
-  const boxW = 212;
-  const boxH = 66;
+  const boxW = 216;
+  const boxH = 82;
   const gapX = 28;
-  const gapY = 44;
-  const padX = 18;
-  const padY = 18;
+  const gapY = 38;
+  const padX = 16;
+  const padY = 16;
 
   const svgW = padX * 2 + cols * boxW + (cols - 1) * gapX;
   const svgH = padY * 2 + rows * boxH + (rows - 1) * gapY;
@@ -57,11 +76,10 @@ export default function ArchitectureDiagram({ project }: Props) {
   const coords = stages.map((_, idx) => {
     const row = Math.floor(idx / cols);
     const colInRow = idx % cols;
-    // Serpentine second row if 5-6 nodes so path flows smoothly right-to-left or straight
     const effectiveCol = row % 2 === 1 ? cols - 1 - colInRow : colInRow;
     const x = padX + effectiveCol * (boxW + gapX);
     const y = padY + row * (boxH + gapY);
-    return { x, y, row, effectiveCol };
+    return { x, y, row };
   });
 
   const connectorPaths = stages.slice(0, -1).map((_, idx) => {
@@ -69,15 +87,13 @@ export default function ArchitectureDiagram({ project }: Props) {
     const b = coords[idx + 1];
 
     if (a.row === b.row) {
+      const y = a.y + boxH / 2;
       if (b.x > a.x) {
-        const y = a.y + boxH / 2;
         return `M ${a.x + boxW} ${y} L ${b.x} ${y}`;
       }
-      const y = a.y + boxH / 2;
       return `M ${a.x} ${y} L ${b.x + boxW} ${y}`;
     }
 
-    // Drop vertically from bottom of end-of-row-1 to top of start-of-row-2
     const xMidA = a.x + boxW / 2;
     const xMidB = b.x + boxW / 2;
     const yMid = a.y + boxH + gapY / 2;
@@ -97,7 +113,6 @@ export default function ArchitectureDiagram({ project }: Props) {
         role="img"
         aria-label={`Architecture schematic with ${stages.length} stages`}
       >
-        {/* Self-drawing connector paths */}
         {connectorPaths.map((d, idx) => (
           <path
             key={`conn-${idx}`}
@@ -108,10 +123,13 @@ export default function ArchitectureDiagram({ project }: Props) {
           />
         ))}
 
-        {/* Self-drawing node boxes + labels */}
         {stages.map((stage, idx) => {
           const { x, y } = coords[idx];
           const isLast = idx === stages.length - 1;
+          const wrappedTitle = wrapLines(stage.title, 22);
+          const hasSub = Boolean(stage.mappedSublabel);
+          const titleStartY = hasSub ? 40 : wrappedTitle.length > 1 ? 42 : 49;
+
           return (
             <g
               key={stage.step + stage.title}
@@ -127,17 +145,25 @@ export default function ArchitectureDiagram({ project }: Props) {
                 pathLength={100}
                 style={{ animationDelay: `${idx * 120}ms` }}
               />
-              <rect x="10" y="10" width="22" height="14" rx="4" className="arch-step-pill" />
-              <text x="21" y="20" textAnchor="middle" className="arch-step-text">
+              <rect x="12" y="10" width="22" height="14" rx="4" className="arch-step-pill" />
+              <text x="23" y="20" textAnchor="middle" className="arch-step-text">
                 {stage.step}
               </text>
               <circle cx={boxW - 14} cy="17" r="3" className="arch-node-led" />
-              <text x="12" y="40" className="arch-node-title">
-                {stage.title}
+
+              <text x="12" y={titleStartY} className="arch-node-title">
+                {wrappedTitle.map((line, lineIdx) => (
+                  <tspan key={lineIdx} x="12" dy={lineIdx === 0 ? 0 : 15}>
+                    {line}
+                  </tspan>
+                ))}
               </text>
-              <text x="12" y="56" className="arch-node-sub">
-                {stage.subtitle}
-              </text>
+
+              {stage.mappedSublabel && (
+                <text x="12" y={boxH - 12} className="arch-node-sub">
+                  {stage.mappedSublabel}
+                </text>
+              )}
             </g>
           );
         })}
