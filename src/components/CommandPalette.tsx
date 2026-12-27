@@ -100,7 +100,7 @@ export default function CommandPalette({ onClose, theme, onToggleTheme }: Props)
         id: 'nav-education',
         group: 'Navigation',
         label: 'Jump to Experience & Education',
-        keywords: 'education experience goat robotics mca degree',
+        keywords: 'education experience brahmarsive goat robotics mca degree',
         hint: '#education',
         icon: <GraduationCap size={16} />,
         run: () => jump('#education'),

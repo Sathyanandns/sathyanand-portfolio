@@ -69,7 +69,7 @@ export default function Education() {
           </span>
           <h2 className="section-title">Work Experience</h2>
           <p className="section-subtitle">
-            Practical engineering internship experience contributing to robotics and technical solutions.
+            Current engineering role and prior practical robotics internship experience.
           </p>
         </div>
 
@@ -97,28 +97,32 @@ export default function Education() {
                 <div className="education-card">
                   <div className="education-period">
                     <Calendar size={13} style={{ display: 'inline', marginRight: '6px' }} />
-                    {exp.period} • {exp.type}
+                    {exp.period}
+                    {exp.type ? ` • ${exp.type}` : ''}
                   </div>
                   <h3 className="education-degree">{exp.role}</h3>
                   <p className="education-institution">
-                    <MapPin size={14} /> {exp.company}, {exp.location}
+                    <MapPin size={14} /> {exp.company}
+                    {exp.location ? `, ${exp.location}` : ''}
                   </p>
-                  <ul
-                    style={{
-                      marginTop: '12px',
-                      paddingLeft: '18px',
-                      color: 'var(--text-secondary)',
-                      fontSize: '0.9rem',
-                      lineHeight: '1.6',
-                      listStyleType: 'disc',
-                    }}
-                  >
-                    {exp.bullets.map((b, idx) => (
-                      <li key={idx} style={{ marginBottom: '4px' }}>
-                        {b}
-                      </li>
-                    ))}
-                  </ul>
+                  {exp.bullets.length > 0 && (
+                    <ul
+                      style={{
+                        marginTop: '12px',
+                        paddingLeft: '18px',
+                        color: 'var(--text-secondary)',
+                        fontSize: '0.9rem',
+                        lineHeight: '1.6',
+                        listStyleType: 'disc',
+                      }}
+                    >
+                      {exp.bullets.map((b, idx) => (
+                        <li key={idx} style={{ marginBottom: '4px' }}>
+                          {b}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </div>
             );

@@ -265,7 +265,7 @@ async function generateOgImage() {
     <rect x="90" y="96" width="195" height="36" rx="18" fill="rgba(255, 176, 32, 0.14)" stroke="rgba(255, 176, 32, 0.4)" stroke-width="1" />
     <circle cx="114" cy="114" r="6" fill="#FFB020" />
     <text x="130" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#FFB020" font-weight="600">
-      Since Nov 2025
+      Since Nov 2026
     </text>
 
     <!-- Name & Title -->
@@ -273,8 +273,8 @@ async function generateOgImage() {
       Sathyanand N S
     </text>
 
-    <text x="90" y="268" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="34" fill="#38BDF8">
-      AI Cloud Engineer
+    <text x="90" y="268" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="32" fill="#38BDF8">
+      Technical Support, Product Engineering · Brahmarsive
     </text>
 
     <text x="90" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#B6C8E0">

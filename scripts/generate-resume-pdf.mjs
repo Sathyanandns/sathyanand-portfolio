@@ -196,7 +196,7 @@ const resumeHtml = `
     <!-- Header -->
     <header class="header">
       <h1 class="name">Sathyanand N S</h1>
-      <div class="title">AI Cloud Engineer</div>
+      <div class="title">Technical Support, Product Engineering</div>
       <div class="contact-row">
         <span>Coimbatore, Tamil Nadu</span>
         <span class="separator">|</span>
@@ -214,13 +214,22 @@ const resumeHtml = `
     <section class="section">
       <h2 class="section-title">Professional Summary</h2>
       <p class="summary-text">
-        Computer Science postgraduate with hands-on experience in Machine Learning, AWS Cloud Computing and data processing, plus a completed 3-month internship as a Project Associate Intern at Goat Robotics Pvt. Ltd., Coimbatore. Skilled in Python, ML workflows, Flask APIs, local LLM integration, and AWS services including EC2, S3, and IAM. Eager to contribute to practical engineering and technology projects.
+        Computer Science postgraduate in Technical Support, Product Engineering at Brahmarsive (since 23 Nov 2026), with hands-on experience in Machine Learning, AWS Cloud Computing and data processing, plus a completed 3-month internship as a Project Associate Intern at Goat Robotics Pvt. Ltd., Coimbatore. Skilled in Python, ML workflows, Flask APIs, local LLM integration, and AWS services including EC2, S3, and IAM.
       </p>
     </section>
 
     <!-- Experience -->
     <section class="section">
       <h2 class="section-title">Experience</h2>
+      <div class="entry">
+        <div class="entry-header">
+          <div>
+            <span class="entry-role">Technical Support, Product Engineering</span>
+            <span class="entry-org"> — Brahmarsive</span>
+          </div>
+          <div class="entry-date">Since 23 Nov 2026</div>
+        </div>
+      </div>
       <div class="entry">
         <div class="entry-header">
           <div>

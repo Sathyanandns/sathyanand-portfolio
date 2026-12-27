@@ -52,10 +52,8 @@ export default function Resume() {
           <div className="resume-highlight-card">
             <h3>Experience</h3>
             <ul>
-              <li><strong>Project Associate Intern</strong></li>
-              <li>Goat Robotics Pvt. Ltd., Coimbatore</li>
-              <li>14 July 2026 – 31 October 2026 (3 months)</li>
-              <li>Robotics &amp; engineering tasks</li>
+              <li><strong>Technical Support, Product Engineering</strong> — Brahmarsive (Since 23 Nov 2026)</li>
+              <li><strong>Project Associate Intern</strong> — Goat Robotics Pvt. Ltd., Coimbatore (14 July 2026 – 31 October 2026)</li>
             </ul>
           </div>
 

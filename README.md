@@ -1,6 +1,6 @@
 # Sathyanand N S — Machine Learning & Cloud Computing Portfolio
 
-A high-performance personal portfolio website for **Sathyanand N S**, an AI & Cloud Computing Engineer specializing in Python, Machine Learning, AWS cloud deployments, data pipelines, and automation.
+A high-performance personal portfolio website for **Sathyanand N S** (Technical Support, Product Engineering at Brahmarsive), showcasing Python, Machine Learning, AWS cloud deployments, data pipelines, and automation.
 
 🌐 **Live URL:** [https://sathyanandns.github.io/sathyanand-portfolio/](https://sathyanandns.github.io/sathyanand-portfolio/)
 

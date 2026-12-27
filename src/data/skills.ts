@@ -105,13 +105,19 @@ export const languages: Language[] = [
 export interface Experience {
   role: string;
   company: string;
-  location: string;
+  location?: string;
   period: string;
-  type: string;
+  type?: string;
   bullets: string[];
 }
 
 export const experienceData: Experience[] = [
+  {
+    role: 'Technical Support, Product Engineering',
+    company: 'Brahmarsive',
+    period: 'Since 23 Nov 2026',
+    bullets: [],
+  },
   {
     role: 'Project Associate Intern',
     company: 'Goat Robotics Pvt. Ltd.',

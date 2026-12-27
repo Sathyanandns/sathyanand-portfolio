@@ -114,7 +114,7 @@ async function run() {
         const passC = !startsWithBullet && dotAligned;
 
         // Check D: Preserved Elements
-        const passD = Boolean(statusBanner) && statusBanner.innerText.includes('Started as AI Cloud Engineer on 02 Nov 2025') && Boolean(roleDivider);
+        const passD = Boolean(statusBanner) && statusBanner.innerText.includes('Since Nov 2026') && Boolean(roleDivider);
 
         // Overflow
         const hasOverflow = document.documentElement.scrollWidth > window.innerWidth;

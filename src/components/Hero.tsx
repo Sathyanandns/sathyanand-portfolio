@@ -202,7 +202,7 @@ export default function Hero() {
               <span className="hero-currently-banner">
                 <span className="currently-pulse" aria-hidden="true" />
                 <Activity size={13} className="currently-icon" aria-hidden="true" />
-                <span>Since Nov 2025</span>
+                <span>{siteConfig.pillStatus}</span>
               </span>
             </div>
 

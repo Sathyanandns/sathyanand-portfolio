@@ -5,15 +5,17 @@ export const siteConfig = {
   name: 'Sathyanand N S',
   firstName: 'Sathyanand',
   lastName: 'N S',
-  title: 'AI Cloud Engineer',
+  title: 'Technical Support, Product Engineering',
   location: 'Coimbatore, Tamil Nadu, India',
 
   // Current status — update this single value to change the hero + contact text
-  currentStatus: 'Started as AI Cloud Engineer on 02 Nov 2025',
-  currentRoleTitle: 'AI Cloud Engineer',
-  startDate: '02 Nov 2025',
+  currentStatus: 'Technical Support, Product Engineering at Brahmarsive since 23 Nov 2026',
+  currentRoleTitle: 'Technical Support, Product Engineering',
+  currentCompany: 'Brahmarsive',
+  pillStatus: 'Since Nov 2026',
+  startDate: '23 Nov 2026',
   openToOpportunitiesText:
-    'Started as AI Cloud Engineer on 02 Nov 2025. Open to technical collaborations, open source contributions, and knowledge sharing.',
+    'Technical Support, Product Engineering at Brahmarsive (since 23 Nov 2026). Open to technical collaborations, open source contributions, and knowledge sharing.',
 
   heroDescription:
     'Building practical machine learning solutions, cloud-based systems, data pipelines, and automation with Python and AWS.',
