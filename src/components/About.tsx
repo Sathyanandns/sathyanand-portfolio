@@ -59,7 +59,7 @@ export default function About() {
               </picture>
               <div className="about-profile-info">
                 <span className="profile-badge-name">{siteConfig.name}</span>
-                <span className="profile-badge-role">ML &amp; Cloud Engineer</span>
+                <span className="profile-badge-role">{siteConfig.title}</span>
               </div>
             </div>
           </div>

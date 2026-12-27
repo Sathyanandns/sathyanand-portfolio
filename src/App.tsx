@@ -1,9 +1,11 @@
-import { lazy, Suspense, useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect, useCallback } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Footer from './components/Footer';
 import { ArrowUp } from 'lucide-react';
+
+const CommandPalette = lazy(() => import('./components/CommandPalette'));
 
 // Performance: Lazy-load below-the-fold sections
 const Skills = lazy(() => import('./components/Skills'));
@@ -25,6 +27,47 @@ function SectionFallback() {
 
 export default function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  // Dark/Light Theme state with storage crash safety
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') return saved;
+      } catch {}
+      try {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      } catch {
+        return 'light';
+      }
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {}
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  }, []);
+
+  // Global Ctrl+K / Cmd+K shortcut for Command Palette
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -48,23 +91,29 @@ export default function App() {
 
   return (
     <>
-      {/* Accessibility: Skip to Content Link */}
       <a href="#main-content" className="skip-to-content">
         Skip to main content
       </a>
 
-      <Navbar />
+      <Navbar
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onOpenCommandPalette={() => setPaletteOpen(true)}
+      />
 
       <main id="main-content">
         <Hero />
         <About />
 
         <Suspense fallback={<SectionFallback />}>
-          <Skills />
+          <Skills selectedSkill={selectedSkill} onSelectSkill={setSelectedSkill} />
         </Suspense>
 
         <Suspense fallback={<SectionFallback />}>
-          <Projects />
+          <Projects
+            selectedSkill={selectedSkill}
+            onClearSkill={() => setSelectedSkill(null)}
+          />
         </Suspense>
 
         <Suspense fallback={<SectionFallback />}>
@@ -90,7 +139,16 @@ export default function App() {
 
       <Footer />
 
-      {/* UX Polish: Back to Top Floating Button */}
+      {paletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            onClose={() => setPaletteOpen(false)}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+          />
+        </Suspense>
+      )}
+
       <button
         type="button"
         className={`back-to-top-btn ${showBackToTop ? 'visible' : ''}`}

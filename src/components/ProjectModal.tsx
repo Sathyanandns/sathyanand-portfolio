@@ -1,21 +1,40 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import { X, ArrowRight, ExternalLink } from 'lucide-react';
 import type { Project } from '../data/projects';
 import { GithubIcon } from './Icons';
-import { assetUrl } from '../data/site';
+import ArchitectureDiagram from './ArchitectureDiagram';
 
 interface Props {
   project: Project;
+  originRect?: DOMRect | null;
   onClose: () => void;
 }
 
-export default function ProjectModal({ project, onClose }: Props) {
+export default function ProjectModal({ project, originRect, onClose }: Props) {
   const modalRef = useRef<HTMLDivElement>(null);
+
+  const originStyle = useMemo(() => {
+    if (!originRect || typeof window === 'undefined') return undefined;
+    const viewportCx = window.innerWidth / 2;
+    const viewportCy = window.innerHeight / 2;
+    const cardCx = originRect.left + originRect.width / 2;
+    const cardCy = originRect.top + originRect.height / 2;
+
+    const dx = Math.round(cardCx - viewportCx);
+    const dy = Math.round(cardCy - viewportCy);
+    const targetW = Math.min(780, window.innerWidth - 48);
+    const sx = Math.max(0.45, Math.min(0.92, originRect.width / targetW));
+
+    return {
+      '--modal-origin-x': `${dx}px`,
+      '--modal-origin-y': `${dy}px`,
+      '--modal-origin-scale': sx.toFixed(3),
+    } as React.CSSProperties;
+  }, [originRect]);
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
 
-    // Focus close button initially
     const closeBtn = modalRef.current?.querySelector<HTMLButtonElement>('.modal-close');
     closeBtn?.focus();
 
@@ -55,7 +74,6 @@ export default function ProjectModal({ project, onClose }: Props) {
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
-      // Return focus to previously active element
       previouslyFocused?.focus();
     };
   }, [onClose]);
@@ -68,7 +86,11 @@ export default function ProjectModal({ project, onClose }: Props) {
       aria-modal="true"
       aria-labelledby="modal-title"
     >
-      <div className="modal-content" ref={modalRef}>
+      <div
+        className={`modal-content ${originRect ? 'modal-from-card' : ''}`}
+        ref={modalRef}
+        style={originStyle}
+      >
         <div className="modal-header">
           <div>
             <span className="project-category-tag">{project.category}</span>
@@ -80,7 +102,6 @@ export default function ProjectModal({ project, onClose }: Props) {
         </div>
 
         <div className="modal-body">
-          {/* Action Links (GitHub / Demo) */}
           {(project.githubUrl || project.demoUrl) && (
             <div className="modal-actions-bar">
               {project.githubUrl && (
@@ -106,24 +127,13 @@ export default function ProjectModal({ project, onClose }: Props) {
             </div>
           )}
 
-          {/* Architecture / Screenshot Image */}
-          {project.architectureImage && (
-            <div className="modal-section modal-image-section">
-              <h3 className="modal-section-title">
-                <span>📐</span> Architecture &amp; System Flow
-              </h3>
-              <div className="modal-image-wrapper">
-                <img
-                  src={assetUrl(project.architectureImage)}
-                  alt={project.architectureImageAlt || `${project.title} Architecture`}
-                  loading="lazy"
-                  className="modal-arch-img"
-                  width={800}
-                  height={450}
-                />
-              </div>
-            </div>
-          )}
+          {/* Self-drawing SVG System Architecture Schematic */}
+          <div className="modal-section modal-image-section">
+            <h3 className="modal-section-title">
+              <span>📐</span> Architecture &amp; System Flow
+            </h3>
+            <ArchitectureDiagram project={project} />
+          </div>
 
           {/* Problem */}
           <div className="modal-section">
@@ -141,7 +151,6 @@ export default function ProjectModal({ project, onClose }: Props) {
             <p>{project.solution}</p>
           </div>
 
-          {/* Architecture / Pipeline Steps */}
           {project.pipeline && (
             <div className="modal-section">
               <h3 className="modal-section-title">
@@ -173,7 +182,6 @@ export default function ProjectModal({ project, onClose }: Props) {
             </div>
           )}
 
-          {/* Metric with Context */}
           {project.metric && (
             <div className="modal-section">
               <h3 className="modal-section-title">
@@ -205,7 +213,6 @@ export default function ProjectModal({ project, onClose }: Props) {
             </div>
           )}
 
-          {/* Key Features */}
           <div className="modal-section">
             <h3 className="modal-section-title">
               <span>✨</span> Key Features
@@ -217,7 +224,6 @@ export default function ProjectModal({ project, onClose }: Props) {
             </ul>
           </div>
 
-          {/* Technologies */}
           <div className="modal-section">
             <h3 className="modal-section-title">
               <span>🛠️</span> Technologies
@@ -229,7 +235,6 @@ export default function ProjectModal({ project, onClose }: Props) {
             </div>
           </div>
 
-          {/* Result */}
           <div className="modal-section">
             <h3 className="modal-section-title">
               <span>🎯</span> Result &amp; Impact

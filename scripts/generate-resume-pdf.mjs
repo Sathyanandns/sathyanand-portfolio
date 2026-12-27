@@ -196,7 +196,7 @@ const resumeHtml = `
     <!-- Header -->
     <header class="header">
       <h1 class="name">Sathyanand N S</h1>
-      <div class="title">Machine Learning &amp; Cloud Computing Engineer</div>
+      <div class="title">AI Cloud Engineer</div>
       <div class="contact-row">
         <span>Coimbatore, Tamil Nadu</span>
         <span class="separator">|</span>

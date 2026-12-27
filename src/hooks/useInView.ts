@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 
-export function useInView(threshold = 0.15) {
-  const ref = useRef<HTMLDivElement>(null);
+export function useInView(threshold = 0.15, externalRef?: RefObject<HTMLElement | null>) {
+  const internalRef = useRef<HTMLDivElement>(null);
+  const ref = externalRef ?? internalRef;
   const [isInView, setIsInView] = useState(() => {
     if (typeof window !== 'undefined') {
       return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -38,7 +39,7 @@ export function useInView(threshold = 0.15) {
     return () => {
       if (currentRef) observer.unobserve(currentRef);
     };
-  }, [threshold, isInView]);
+  }, [threshold, isInView, ref]);
 
-  return { ref, isInView };
+  return { ref: internalRef, isInView };
 }

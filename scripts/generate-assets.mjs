@@ -242,26 +242,10 @@ async function generateArchitectureImages() {
 async function generateOgImage() {
   const ogSvg = `
   <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="ogbg" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#0b1120" />
-        <stop offset="50%" stop-color="#0f172a" />
-        <stop offset="100%" stop-color="#1e1b4b" />
-      </linearGradient>
-      <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#60a5fa" />
-        <stop offset="100%" stop-color="#a855f7" />
-      </linearGradient>
-      <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="rgba(59, 130, 246, 0.2)" />
-        <stop offset="100%" stop-color="rgba(147, 51, 234, 0.2)" />
-      </linearGradient>
-    </defs>
+    <rect width="1200" height="630" fill="#07111F" />
 
-    <rect width="1200" height="630" fill="url(#ogbg)" />
-
-    <!-- Decorative grid lines -->
-    <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+    <!-- Blueprint grid lines -->
+    <g stroke="rgba(56, 189, 248, 0.08)" stroke-width="1">
       <line x1="0" y1="100" x2="1200" y2="100" />
       <line x1="0" y1="200" x2="1200" y2="200" />
       <line x1="0" y1="300" x2="1200" y2="300" />
@@ -274,50 +258,49 @@ async function generateOgImage() {
       <line x1="1000" y1="0" x2="1000" y2="630" />
     </g>
 
-    <!-- Glow Orbs -->
-    <circle cx="950" cy="200" r="260" fill="#3b82f6" opacity="0.12" filter="blur(80px)" />
-    <circle cx="200" cy="500" r="220" fill="#a855f7" opacity="0.1" filter="blur(80px)" />
-
-    <!-- Outer card border -->
-    <rect x="50" y="50" width="1100" height="530" rx="24" fill="rgba(15, 23, 42, 0.6)" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1.5" />
+    <!-- Outer control room card border -->
+    <rect x="50" y="50" width="1100" height="530" rx="24" fill="#0E1B2E" stroke="rgba(56, 189, 248, 0.28)" stroke-width="1.5" />
 
     <!-- Status pill -->
-    <rect x="90" y="100" width="460" height="38" rx="19" fill="url(#badgeGrad)" stroke="rgba(59, 130, 246, 0.4)" stroke-width="1" />
-    <circle cx="112" cy="119" r="6" fill="#22c55e" />
-    <text x="130" y="125" font-family="JetBrains Mono, monospace" font-size="14" fill="#93c5fd" font-weight="600">
-      AI Cloud Engineer • Started Nov 2025
+    <rect x="90" y="96" width="195" height="36" rx="18" fill="rgba(255, 176, 32, 0.14)" stroke="rgba(255, 176, 32, 0.4)" stroke-width="1" />
+    <circle cx="114" cy="114" r="6" fill="#FFB020" />
+    <text x="130" y="120" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#FFB020" font-weight="600">
+      Since Nov 2025
     </text>
 
     <!-- Name & Title -->
-    <text x="90" y="220" font-family="Inter, sans-serif" font-weight="900" font-size="64" fill="#ffffff" letter-spacing="-1.5">
+    <text x="90" y="212" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="64" fill="#E6EEF8" letter-spacing="-1">
       Sathyanand N S
     </text>
 
-    <text x="90" y="280" font-family="Inter, sans-serif" font-weight="700" font-size="32" fill="url(#textGrad)">
-      Machine Learning &amp; Cloud Computing Engineer
+    <text x="90" y="268" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="34" fill="#38BDF8">
+      AI Cloud Engineer
     </text>
 
-    <text x="90" y="340" font-family="Inter, sans-serif" font-size="20" fill="#94a3b8" width="700">
-      Building scalable AI systems, AWS cloud architectures, data pipelines &amp; automation.
+    <text x="90" y="324" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#B6C8E0">
+      Building practical machine learning solutions, AWS cloud systems,
+    </text>
+    <text x="90" y="356" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#B6C8E0">
+      data pipelines, and automation.
     </text>
 
     <!-- Skills Badges -->
-    <g transform="translate(90, 410)">
-      <rect x="0" y="0" width="130" height="42" rx="10" fill="#1e293b" stroke="#334155" />
-      <text x="65" y="27" font-family="Inter, sans-serif" font-weight="600" font-size="16" fill="#38bdf8" text-anchor="middle">Python</text>
+    <g transform="translate(90, 415)">
+      <rect x="0" y="0" width="130" height="42" rx="10" fill="#13233B" stroke="rgba(56, 189, 248, 0.3)" />
+      <text x="65" y="27" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="16" fill="#38BDF8" text-anchor="middle">Python</text>
 
-      <rect x="145" y="0" width="190" height="42" rx="10" fill="#1e293b" stroke="#334155" />
-      <text x="240" y="27" font-family="Inter, sans-serif" font-weight="600" font-size="16" fill="#a78bfa" text-anchor="middle">Machine Learning</text>
+      <rect x="145" y="0" width="190" height="42" rx="10" fill="#13233B" stroke="rgba(56, 189, 248, 0.3)" />
+      <text x="240" y="27" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="16" fill="#E6EEF8" text-anchor="middle">Machine Learning</text>
 
-      <rect x="350" y="0" width="150" height="42" rx="10" fill="#1e293b" stroke="#334155" />
-      <text x="425" y="27" font-family="Inter, sans-serif" font-weight="600" font-size="16" fill="#f97316" text-anchor="middle">AWS Cloud</text>
+      <rect x="350" y="0" width="150" height="42" rx="10" fill="#13233B" stroke="rgba(56, 189, 248, 0.3)" />
+      <text x="425" y="27" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="16" fill="#FFB020" text-anchor="middle">AWS Cloud</text>
 
-      <rect x="515" y="0" width="160" height="42" rx="10" fill="#1e293b" stroke="#334155" />
-      <text x="595" y="27" font-family="Inter, sans-serif" font-weight="600" font-size="16" fill="#34d399" text-anchor="middle">Data Pipelines</text>
+      <rect x="515" y="0" width="160" height="42" rx="10" fill="#13233B" stroke="rgba(56, 189, 248, 0.3)" />
+      <text x="595" y="27" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="16" fill="#38BDF8" text-anchor="middle">Data Pipelines</text>
     </g>
 
     <!-- Bottom URL -->
-    <text x="90" y="520" font-family="JetBrains Mono, monospace" font-size="16" fill="#64748b">
+    <text x="90" y="522" font-family="Consolas, monospace" font-size="16" fill="#849BB8">
       https://sathyanandns.github.io/sathyanand-portfolio/
     </text>
   </svg>
@@ -369,6 +352,10 @@ async function generateFavicons() {
 }
 
 async function run() {
+  if (process.argv.includes('--og-only')) {
+    await generateOgImage();
+    return;
+  }
   await convertJpgsToWebp();
   await generateMobileHeroImages();
   await generateArchitectureImages();

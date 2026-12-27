@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, Search } from 'lucide-react';
 import { siteConfig, assetUrl } from '../data/site';
 
 const navLinks = [
@@ -11,41 +11,19 @@ const navLinks = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar() {
+interface Props {
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+  onOpenCommandPalette: () => void;
+}
+
+export default function Navbar({ theme, onToggleTheme, onOpenCommandPalette }: Props) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  // Dark/Light Theme state with storage crash safety
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') return saved;
-      } catch {}
-      try {
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      } catch {
-        return 'light';
-      }
-    }
-    return 'light';
-  });
-
-  // Apply theme to document element with storage crash safety
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem('theme', theme);
-    } catch {}
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
-
-  // High performance: IntersectionObserver for active section highlighting
+  // IntersectionObserver for active section highlighting + bottom-of-page fallback
   useEffect(() => {
     const sectionIds = navLinks.map((l) => l.href.slice(1));
     const elements: HTMLElement[] = [];
@@ -77,7 +55,7 @@ export default function Navbar() {
     };
   }, []);
 
-  // Passive scroll listener for navbar background and scroll progress bar
+  // Passive scroll listener for navbar background, progress bar & bottom highlight
   useEffect(() => {
     let ticking = false;
 
@@ -90,6 +68,9 @@ export default function Navbar() {
           if (docHeight > 0) {
             const current = (window.scrollY / docHeight) * 100;
             setScrollProgress(Math.min(100, Math.max(0, current)));
+            if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+              setActiveSection('contact');
+            }
           }
           ticking = false;
         });
@@ -132,7 +113,7 @@ export default function Navbar() {
   return (
     <>
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Main navigation">
-        {/* Scroll progress indicator */}
+        {/* Thin Scroll Progress Bar */}
         <div
           className="scroll-progress-line"
           style={{ width: `${scrollProgress}%` }}
@@ -164,11 +145,21 @@ export default function Navbar() {
               Resume
             </a>
 
-            {/* Theme Toggle Button */}
+            <button
+              type="button"
+              className="cmd-trigger-btn"
+              onClick={onOpenCommandPalette}
+              aria-label="Open command palette (Ctrl+K)"
+              title="Command palette (Ctrl+K)"
+            >
+              <Search size={14} aria-hidden="true" />
+              <kbd>Ctrl K</kbd>
+            </button>
+
             <button
               type="button"
               className="theme-toggle-btn"
-              onClick={toggleTheme}
+              onClick={onToggleTheme}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
               title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
             >
@@ -179,8 +170,18 @@ export default function Navbar() {
           <div className="navbar-mobile-actions">
             <button
               type="button"
+              className="theme-toggle-btn mobile-cmd-btn"
+              onClick={onOpenCommandPalette}
+              aria-label="Open command palette"
+              title="Quick Search (Ctrl+K)"
+            >
+              <Search size={17} />
+            </button>
+
+            <button
+              type="button"
               className="theme-toggle-btn mobile-theme-btn"
-              onClick={toggleTheme}
+              onClick={onToggleTheme}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
               title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
             >
