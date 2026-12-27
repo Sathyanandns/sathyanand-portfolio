@@ -1711,12 +1711,15 @@ button {
 
   .hero-title {
     justify-content: flex-start;
+    align-items: flex-start;
     text-align: left;
     gap: 8px;
   }
 
   .hero-title .title-divider {
     width: 18px;
+    margin-top: 0.65em;
+    flex-shrink: 0;
   }
 
   .hero-currently-banner {

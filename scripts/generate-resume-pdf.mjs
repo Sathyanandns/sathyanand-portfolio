@@ -214,7 +214,7 @@ const resumeHtml = `
     <section class="section">
       <h2 class="section-title">Professional Summary</h2>
       <p class="summary-text">
-        Computer Science postgraduate in Technical Support, Product Engineering at Brahmarsive (since 23 Nov 2026), with hands-on experience in Machine Learning, AWS Cloud Computing and data processing, plus a completed 3-month internship as a Project Associate Intern at Goat Robotics Pvt. Ltd., Coimbatore. Skilled in Python, ML workflows, Flask APIs, local LLM integration, and AWS services including EC2, S3, and IAM.
+        MCA graduate working in Technical Support, Product Engineering at Brahmarsive since November 2026, with project experience in Machine Learning, AWS and data processing. Skilled in Python, ML workflows, Flask APIs, local LLM integration, and AWS services including EC2, S3, and IAM.
       </p>
     </section>
 
