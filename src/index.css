@@ -2437,11 +2437,16 @@ button {
   border-radius: var(--radius-md);
 }
 
+.project-metric > div:first-child {
+  flex-shrink: 0;
+}
+
 .project-metric-value {
   font-size: var(--text-xl);
   font-weight: 700;
   font-family: var(--font-heading);
   color: var(--accent-text);
+  white-space: nowrap;
 }
 
 .project-metric-label {

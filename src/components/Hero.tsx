@@ -36,21 +36,20 @@ const PIPELINE_NODES: PipelineNode[] = [
     step: '02',
     label: 'S3',
     sublabel: 'Object Store',
-    skills: ['AWS S3', 'AWS IAM Policies', 'Static Website Hosting'],
-    projectTitle: 'Static Website Hosting on AWS S3 & ML Model Artifacts',
+    skills: ['AWS S3', 'AWS IAM Policies', 'JavaScript', 'Cloud Best Practices'],
+    projectTitle: 'Static Website Hosting on AWS S3',
     projectSummary:
-      'Stores versioned datasets, serialized Joblib models, and static web assets under least-privilege S3 policies.',
-    metricBadge: 'Versioned Storage',
+      'Configured Amazon S3 static hosting with custom 404 routing, CORS, and least-privilege bucket policies.',
   },
   {
-    id: 'lambda',
+    id: 'python-etl',
     step: '03',
-    label: 'Lambda',
+    label: 'Python ETL',
     sublabel: 'Automation',
     skills: ['Python', 'REST API', 'JSON-RPC', 'Automation'],
     projectTitle: 'Odoo API Automation Task',
     projectSummary:
-      'Event-driven & scheduled Python workflows with defensive retry logic and automatic session recovery.',
+      'Fault-tolerant Python automation interfacing via REST and JSON-RPC with retry logic.',
     metricBadge: '99.9% Reliability',
   },
   {
@@ -69,7 +68,7 @@ const PIPELINE_NODES: PipelineNode[] = [
     step: '05',
     label: 'API',
     sublabel: 'EC2 / Flask',
-    skills: ['Flask', 'REST APIs', 'AWS EC2', 'AWS IAM'],
+    skills: ['Flask', 'REST API', 'AWS EC2', 'AWS IAM'],
     projectTitle: 'ML Model Deployment on AWS',
     projectSummary:
       'Serves predictions via Gunicorn + Nginx reverse proxy on EC2 backed by scoped IAM roles.',
