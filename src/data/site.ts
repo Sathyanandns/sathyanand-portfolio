@@ -5,7 +5,7 @@ export const siteConfig = {
   name: 'Sathyanand N S',
   firstName: 'Sathyanand',
   lastName: 'N S',
-  title: 'Machine Learning & Cloud Computing Engineer',
+  title: 'AI Cloud Engineer',
   location: 'Coimbatore, Tamil Nadu, India',
 
   // Current status — update this single value to change the hero + contact text
