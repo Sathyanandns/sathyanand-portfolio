@@ -3,11 +3,21 @@ import { useInView } from '../hooks/useInView';
 import { projects, type Project, type ProjectCategory } from '../data/projects';
 import { doesProjectMatchSkill, doesTechTagMatchSkill, getMatchingProjects } from '../utils/skillMatch';
 import ProjectModal from './ProjectModal';
-import { FolderOpen, Star, ExternalLink, X, Sparkles } from 'lucide-react';
+import { FolderOpen, Star, ExternalLink, X, Sparkles, ChevronDown, ChevronUp, ArrowRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { assetUrl } from '../data/site';
 
 const categories: ProjectCategory[] = ['All', 'ML', 'AWS', 'Data'];
+
+// Featured work first; the rest stays behind "Show more" until asked for
+const orderedProjects = [...projects].sort((a, b) => Number(b.highlight) - Number(a.highlight));
+const featuredCount = projects.filter((p) => p.highlight).length;
+
+/** How many leading cards are half-width, so no row of the 3-column grid ends with a lone card. */
+function wideCardCount(total: number): number {
+  if (total % 3 === 0) return 0;
+  return total % 3 === 2 ? 2 : Math.min(total, 4);
+}
 
 function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined') return false;
@@ -19,6 +29,8 @@ function ProjectCardItem({
   selectedSkill,
   isSkillMatched,
   isSkillDimmed,
+  isWide,
+  showImage,
   onSelect,
   registerRef,
 }: {
@@ -26,6 +38,8 @@ function ProjectCardItem({
   selectedSkill: string | null;
   isSkillMatched: boolean;
   isSkillDimmed: boolean;
+  isWide: boolean;
+  showImage: boolean;
   onSelect: (p: Project, rect: DOMRect | null) => void;
   registerRef: (id: string, el: HTMLElement | null) => void;
 }) {
@@ -73,18 +87,10 @@ function ProjectCardItem({
       ref={setRefs}
       className={`project-card ${project.highlight ? 'featured' : ''} ${
         isSkillMatched ? 'skill-matched' : ''
-      } ${isSkillDimmed ? 'skill-dimmed' : ''} animate-in ${isInView ? 'visible' : ''}`}
+      } ${isSkillDimmed ? 'skill-dimmed' : ''} ${isWide ? 'wide' : ''} animate-in ${isInView ? 'visible' : ''}`}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={handleActivate}
-      onKeyDown={(e) => {
-        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
-          e.preventDefault();
-          handleActivate();
-        }
-      }}
-      tabIndex={0}
-      aria-label={`View details for ${project.title}`}
     >
       <div className="project-card-header">
         <span className="project-category-badge">{project.category}</span>
@@ -102,7 +108,7 @@ function ProjectCardItem({
         </div>
       </div>
 
-      {project.highlight && project.architectureImage && (
+      {showImage && project.architectureImage && (
         <div className="project-card-image-wrap">
           <img
             src={assetUrl(project.architectureImage)}
@@ -154,7 +160,7 @@ function ProjectCardItem({
           }}
           aria-label={`View details of ${project.title}`}
         >
-          View Details <ExternalLink size={14} />
+          View Details <ArrowRight size={14} aria-hidden="true" />
         </button>
 
         <div className="project-links-row">
@@ -191,11 +197,21 @@ function ProjectCardItem({
 interface ProjectsProps {
   selectedSkill: string | null;
   onClearSkill: () => void;
+  openProjectTitle: string | null;
+  onOpenProject: (title: string) => void;
+  onCloseProject: () => void;
 }
 
-export default function Projects({ selectedSkill, onClearSkill }: ProjectsProps) {
+export default function Projects({
+  selectedSkill,
+  onClearSkill,
+  openProjectTitle,
+  onOpenProject,
+  onCloseProject,
+}: ProjectsProps) {
   const { ref: headerRef, isInView: headerInView } = useInView();
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const selectedProject = projects.find((p) => p.title === openProjectTitle);
+  const [showAll, setShowAll] = useState(false);
   const [originRect, setOriginRect] = useState<DOMRect | null>(null);
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
 
@@ -222,7 +238,7 @@ export default function Projects({ selectedSkill, onClearSkill }: ProjectsProps)
     setActiveCategory(cat);
   };
 
-  const categoryFiltered = projects.filter(
+  const categoryFiltered = orderedProjects.filter(
     (p) => activeCategory === 'All' || p.category === activeCategory
   );
 
@@ -234,6 +250,21 @@ export default function Projects({ selectedSkill, onClearSkill }: ProjectsProps)
         return bMatch - aMatch;
       })
     : categoryFiltered;
+
+  const isDefaultView = activeCategory === 'All' && !selectedSkill;
+  const visibleProjects =
+    isDefaultView && !showAll ? filteredProjects.slice(0, featuredCount) : filteredProjects;
+  const wideCount = wideCardCount(visibleProjects.length);
+
+  const toggleShowAll = () => {
+    if (showAll) {
+      document.getElementById('projects')?.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }
+    setShowAll(!showAll);
+  };
 
   // LAST -> INVERT -> PLAY FLIP animation on filter or skill-sort changes
   useLayoutEffect(() => {
@@ -298,12 +329,12 @@ export default function Projects({ selectedSkill, onClearSkill }: ProjectsProps)
             End-to-end ML systems, cloud deployments, data pipelines, and project monitoring tools.
           </p>
 
-          <div className="project-filter-bar" role="tablist" aria-label="Project filter tabs">
+          <div className="project-filter-bar" role="group" aria-label="Filter projects by category">
             {categories.map((cat) => (
               <button
                 key={cat}
-                role="tab"
-                aria-selected={activeCategory === cat}
+                type="button"
+                aria-pressed={activeCategory === cat}
                 className={`filter-btn ${activeCategory === cat ? 'active' : ''}`}
                 onClick={() => handleCategoryChange(cat)}
               >
@@ -335,8 +366,8 @@ export default function Projects({ selectedSkill, onClearSkill }: ProjectsProps)
           )}
         </div>
 
-        <div className="projects-grid">
-          {filteredProjects.map((project) => {
+        <div className="projects-grid" id="projects-grid">
+          {visibleProjects.map((project, index) => {
             const matched = doesProjectMatchSkill(project, selectedSkill);
             const dimmed = Boolean(selectedSkill && totalMatches > 0 && !matched);
             return (
@@ -346,15 +377,40 @@ export default function Projects({ selectedSkill, onClearSkill }: ProjectsProps)
                 selectedSkill={selectedSkill}
                 isSkillMatched={matched}
                 isSkillDimmed={dimmed}
+                isWide={index < wideCount}
+                showImage={isDefaultView && project.highlight}
                 registerRef={registerCardRef}
                 onSelect={(p, rect) => {
                   setOriginRect(rect);
-                  setSelectedProject(p);
+                  onOpenProject(p.title);
                 }}
               />
             );
           })}
         </div>
+
+        {isDefaultView && (
+          <div className="projects-more">
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={toggleShowAll}
+              aria-expanded={showAll}
+              aria-controls="projects-grid"
+            >
+              {showAll ? (
+                <>
+                  Show fewer projects <ChevronUp size={16} aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  Show {projects.length - featuredCount} more projects{' '}
+                  <ChevronDown size={16} aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
 
       {selectedProject && (
@@ -362,7 +418,7 @@ export default function Projects({ selectedSkill, onClearSkill }: ProjectsProps)
           project={selectedProject}
           originRect={originRect}
           onClose={() => {
-            setSelectedProject(null);
+            onCloseProject();
             setOriginRect(null);
           }}
         />

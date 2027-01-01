@@ -39,7 +39,7 @@ export default function Contact() {
     _gotcha: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'mail-opened' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
   // Click-to-reveal state for anti-scraping
@@ -57,6 +57,8 @@ export default function Contact() {
     if (!formData.subject.trim()) newErrors.subject = 'Subject is required';
     if (!formData.message.trim()) newErrors.message = 'Message is required';
     setErrors(newErrors);
+    const firstInvalid = Object.keys(newErrors)[0];
+    if (firstInvalid) document.getElementById(`contact-${firstInvalid}`)?.focus();
     return Object.keys(newErrors).length === 0;
   };
 
@@ -116,9 +118,8 @@ export default function Contact() {
           `From: ${formData.name} (${formData.email})\n\n${formData.message}`
         );
         window.location.href = mailto;
-        setStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '', _gotcha: '' });
-        setTimeout(() => setStatus('idle'), 6000);
+        // Nothing has been sent yet, so keep the typed message and say so
+        setStatus('mail-opened');
       } catch {
         setStatus('error');
         setErrorMessage('Failed to trigger email client. Please email directly.');
@@ -277,11 +278,13 @@ export default function Contact() {
                 id="contact-name"
                 type="text"
                 name="name"
+                autoComplete="name"
                 placeholder="Your name"
                 value={formData.name}
                 onChange={handleChange}
                 disabled={status === 'loading'}
                 className={errors.name ? 'error' : ''}
+                aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'name-error' : undefined}
                 required
               />
@@ -296,11 +299,13 @@ export default function Contact() {
                 id="contact-email"
                 type="email"
                 name="email"
+                autoComplete="email"
                 placeholder="your@email.com"
                 value={formData.email}
                 onChange={handleChange}
                 disabled={status === 'loading'}
                 className={errors.email ? 'error' : ''}
+                aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'email-error' : undefined}
                 required
               />
@@ -320,6 +325,7 @@ export default function Contact() {
                 onChange={handleChange}
                 disabled={status === 'loading'}
                 className={errors.subject ? 'error' : ''}
+                aria-invalid={Boolean(errors.subject)}
                 aria-describedby={errors.subject ? 'subject-error' : undefined}
                 required
               />
@@ -338,6 +344,7 @@ export default function Contact() {
                 onChange={handleChange}
                 disabled={status === 'loading'}
                 className={errors.message ? 'error' : ''}
+                aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'message-error' : undefined}
                 rows={4}
                 required
@@ -354,6 +361,16 @@ export default function Contact() {
               </div>
             )}
 
+            {status === 'mail-opened' && (
+              <div className="form-status success" role="status">
+                <Mail size={18} />
+                <span>
+                  Your email app should now be open with this message. Press send there to deliver
+                  it. If nothing opened, write to <a href={`mailto:${fullEmail}`}>{fullEmail}</a>.
+                </span>
+              </div>
+            )}
+
             {status === 'error' && (
               <div className="form-status error-status" role="alert">
                 <AlertCircle size={18} />
@@ -366,7 +383,7 @@ export default function Contact() {
                     )}
                     className="error-fallback-link"
                   >
-                    Open in email client (mailto) &rarr;
+                    Open in your email app &rarr;
                   </a>
                 </div>
               </div>
@@ -392,7 +409,7 @@ export default function Contact() {
             <div className="form-fallback-note">
               <span>Prefer regular email? </span>
               <a href={getMailtoLink('Portfolio Contact')}>
-                Send a direct email via mailto
+                Email me directly
               </a>
             </div>
           </form>

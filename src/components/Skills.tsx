@@ -100,11 +100,11 @@ export default function Skills({ selectedSkill, onSelectSkill }: Props) {
           ref={headerRef}
         >
           <span className="section-label">
-            <Layers size={14} /> Technical Topology
+            <Layers size={14} /> Skills
           </span>
-          <h2 className="section-title">Interactive Skill Node Map</h2>
+          <h2 className="section-title">Skills &amp; Tools</h2>
           <p className="section-subtitle">
-            Grouped across Cloud, ML, and Data &amp; Tools — select any skill node to highlight matching projects below.
+            Select a skill to see which projects use it. The number shows how many.
           </p>
         </div>
 
@@ -159,7 +159,7 @@ export default function Skills({ selectedSkill, onSelectSkill }: Props) {
             ) : (
               <div className="skill-map-status-left muted">
                 <span className="status-cyan-dot" aria-hidden="true" />
-                <span>Select any skill node below to cross-highlight projects that use it.</span>
+                <span>No skill selected</span>
               </div>
             )}
           </div>

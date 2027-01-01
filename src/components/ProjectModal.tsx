@@ -1,5 +1,18 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { X, ArrowRight, ExternalLink } from 'lucide-react';
+import {
+  X,
+  ArrowRight,
+  ExternalLink,
+  Network,
+  CircleAlert,
+  Lightbulb,
+  Workflow,
+  Boxes,
+  ChartColumn,
+  ListChecks,
+  Wrench,
+  Target,
+} from 'lucide-react';
 import type { Project } from '../data/projects';
 import { GithubIcon } from './Icons';
 import ArchitectureDiagram from './ArchitectureDiagram';
@@ -130,7 +143,7 @@ export default function ProjectModal({ project, originRect, onClose }: Props) {
           {/* Self-drawing SVG System Architecture Schematic */}
           <div className="modal-section modal-image-section">
             <h3 className="modal-section-title">
-              <span>📐</span> Architecture &amp; System Flow
+              <Network size={15} aria-hidden="true" /> Architecture &amp; System Flow
             </h3>
             <ArchitectureDiagram project={project} />
           </div>
@@ -138,7 +151,7 @@ export default function ProjectModal({ project, originRect, onClose }: Props) {
           {/* Problem */}
           <div className="modal-section">
             <h3 className="modal-section-title">
-              <span>📌</span> Problem
+              <CircleAlert size={15} aria-hidden="true" /> Problem
             </h3>
             <p>{project.problem}</p>
           </div>
@@ -146,7 +159,7 @@ export default function ProjectModal({ project, originRect, onClose }: Props) {
           {/* Solution */}
           <div className="modal-section">
             <h3 className="modal-section-title">
-              <span>💡</span> Solution
+              <Lightbulb size={15} aria-hidden="true" /> Solution
             </h3>
             <p>{project.solution}</p>
           </div>
@@ -154,7 +167,7 @@ export default function ProjectModal({ project, originRect, onClose }: Props) {
           {project.pipeline && (
             <div className="modal-section">
               <h3 className="modal-section-title">
-                <span>🔄</span> Pipeline
+                <Workflow size={15} aria-hidden="true" /> Pipeline
               </h3>
               <div className="modal-pipeline">
                 {project.pipeline.map((step, i) => (
@@ -172,7 +185,7 @@ export default function ProjectModal({ project, originRect, onClose }: Props) {
           {project.architecture && (
             <div className="modal-section">
               <h3 className="modal-section-title">
-                <span>🏗️</span> Architecture Components
+                <Boxes size={15} aria-hidden="true" /> Architecture Components
               </h3>
               <div className="modal-architecture">
                 {project.architecture.map((line) => (
@@ -185,7 +198,7 @@ export default function ProjectModal({ project, originRect, onClose }: Props) {
           {project.metric && (
             <div className="modal-section">
               <h3 className="modal-section-title">
-                <span>📊</span> Key Metric &amp; Performance Context
+                <ChartColumn size={15} aria-hidden="true" /> Key Metric &amp; Performance Context
               </h3>
               <div className="project-metric modal-metric-expanded">
                 <div>
@@ -215,7 +228,7 @@ export default function ProjectModal({ project, originRect, onClose }: Props) {
 
           <div className="modal-section">
             <h3 className="modal-section-title">
-              <span>✨</span> Key Features
+              <ListChecks size={15} aria-hidden="true" /> Key Features
             </h3>
             <ul className="modal-features-list">
               {project.features.map((feature) => (
@@ -226,7 +239,7 @@ export default function ProjectModal({ project, originRect, onClose }: Props) {
 
           <div className="modal-section">
             <h3 className="modal-section-title">
-              <span>🛠️</span> Technologies
+              <Wrench size={15} aria-hidden="true" /> Technologies
             </h3>
             <div className="modal-tech-list">
               {project.technologies.map((tech) => (
@@ -237,7 +250,7 @@ export default function ProjectModal({ project, originRect, onClose }: Props) {
 
           <div className="modal-section">
             <h3 className="modal-section-title">
-              <span>🎯</span> Result &amp; Impact
+              <Target size={15} aria-hidden="true" /> Result &amp; Impact
             </h3>
             <p>{project.result}</p>
           </div>

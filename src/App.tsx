@@ -12,7 +12,6 @@ const Skills = lazy(() => import('./components/Skills'));
 const Projects = lazy(() => import('./components/Projects'));
 const Education = lazy(() => import('./components/Education'));
 const TeamQualities = lazy(() => import('./components/TeamQualities'));
-const Languages = lazy(() => import('./components/Languages'));
 const Resume = lazy(() => import('./components/Resume'));
 const Contact = lazy(() => import('./components/Contact'));
 
@@ -29,6 +28,9 @@ export default function App() {
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  // Title of the project whose details are open (set from the hero, palette or project cards)
+  const [openProjectTitle, setOpenProjectTitle] = useState<string | null>(null);
+  const closeProject = useCallback(() => setOpenProjectTitle(null), []);
 
   // Dark/Light Theme state with storage crash safety
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
@@ -102,7 +104,7 @@ export default function App() {
       />
 
       <main id="main-content">
-        <Hero />
+        <Hero onOpenProject={setOpenProjectTitle} />
         <About />
 
         <Suspense fallback={<SectionFallback />}>
@@ -113,6 +115,9 @@ export default function App() {
           <Projects
             selectedSkill={selectedSkill}
             onClearSkill={() => setSelectedSkill(null)}
+            openProjectTitle={openProjectTitle}
+            onOpenProject={setOpenProjectTitle}
+            onCloseProject={closeProject}
           />
         </Suspense>
 
@@ -122,10 +127,6 @@ export default function App() {
 
         <Suspense fallback={<SectionFallback />}>
           <TeamQualities />
-        </Suspense>
-
-        <Suspense fallback={<SectionFallback />}>
-          <Languages />
         </Suspense>
 
         <Suspense fallback={<SectionFallback />}>
@@ -145,6 +146,7 @@ export default function App() {
             onClose={() => setPaletteOpen(false)}
             theme={theme}
             onToggleTheme={toggleTheme}
+            onOpenProject={setOpenProjectTitle}
           />
         </Suspense>
       )}

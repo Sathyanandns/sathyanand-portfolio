@@ -84,7 +84,11 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-export default function Hero() {
+interface HeroProps {
+  onOpenProject: (title: string) => void;
+}
+
+export default function Hero({ onOpenProject }: HeroProps) {
   const [reducedMotion, setReducedMotion] = useState<boolean>(() => prefersReducedMotion());
   const [activeNodeId, setActiveNodeId] = useState<string>('ml-model');
 
@@ -558,10 +562,14 @@ export default function Hero() {
               <div className="inspector-row">
                 <span className="inspector-label">Project</span>
                 <div className="inspector-project-info">
-                  <a href="#projects" className="inspector-project-link">
+                  <button
+                    type="button"
+                    className="inspector-project-link"
+                    onClick={() => onOpenProject(activeNode.projectTitle)}
+                  >
                     <strong>{activeNode.projectTitle}</strong>
                     <ArrowRight size={13} aria-hidden="true" />
-                  </a>
+                  </button>
                   <span className="inspector-project-summary">
                     {activeNode.projectSummary}
                   </span>

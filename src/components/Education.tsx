@@ -69,14 +69,14 @@ export default function Education() {
           </span>
           <h2 className="section-title">Work Experience</h2>
           <p className="section-subtitle">
-            Current engineering role and prior practical robotics internship experience.
+            My current role and my robotics internship.
           </p>
         </div>
 
         {/* Experience Timeline with scroll fill */}
         <div
           className="education-timeline"
-          style={{ marginBottom: '64px' }}
+          style={{ marginBottom: 'var(--space-16)' }}
           ref={expTrackRef}
         >
           <div
@@ -136,7 +136,7 @@ export default function Education() {
           </span>
           <h2 className="section-title">Academic Background</h2>
           <p className="section-subtitle">
-            Formal postgraduate and undergraduate degree qualifications in Computer Applications.
+            Postgraduate and undergraduate degrees in computer applications and computer science.
           </p>
         </div>
 

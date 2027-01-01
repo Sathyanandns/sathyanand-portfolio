@@ -17,16 +17,18 @@ import {
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { siteConfig, assetUrl } from '../data/site';
+import { projects } from '../data/projects';
 
 interface Props {
   onClose: () => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
+  onOpenProject: (title: string) => void;
 }
 
 interface CommandItem {
   id: string;
-  group: 'Navigation' | 'Actions' | 'External';
+  group: 'Navigation' | 'Projects' | 'Actions' | 'External';
   label: string;
   keywords: string;
   hint: string;
@@ -34,7 +36,7 @@ interface CommandItem {
   run: () => void;
 }
 
-export default function CommandPalette({ onClose, theme, onToggleTheme }: Props) {
+export default function CommandPalette({ onClose, theme, onToggleTheme, onOpenProject }: Props) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -81,7 +83,7 @@ export default function CommandPalette({ onClose, theme, onToggleTheme }: Props)
       {
         id: 'nav-skills',
         group: 'Navigation',
-        label: 'Jump to Skills Node Map',
+        label: 'Jump to Skills',
         keywords: 'skills cloud ml data python aws',
         hint: '#skills',
         icon: <Layers size={16} />,
@@ -123,6 +125,15 @@ export default function CommandPalette({ onClose, theme, onToggleTheme }: Props)
         icon: <Mail size={16} />,
         run: () => jump('#contact'),
       },
+      ...projects.map((project): CommandItem => ({
+        id: `project-${project.id}`,
+        group: 'Projects',
+        label: project.title,
+        keywords: project.technologies.join(' '),
+        hint: project.category,
+        icon: <FolderOpen size={16} />,
+        run: () => onOpenProject(project.title),
+      })),
       {
         id: 'action-resume',
         group: 'Actions',
@@ -160,7 +171,7 @@ export default function CommandPalette({ onClose, theme, onToggleTheme }: Props)
         run: () => openExternal(siteConfig.social.linkedin),
       },
     ];
-  }, [theme, onToggleTheme]);
+  }, [theme, onToggleTheme, onOpenProject]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -232,7 +243,7 @@ export default function CommandPalette({ onClose, theme, onToggleTheme }: Props)
             ref={inputRef}
             type="text"
             className="cmd-input"
-            placeholder="Jump to section, toggle theme, download resume..."
+            placeholder="Search sections, projects, or technologies..."
             aria-label="Search commands"
             value={query}
             onChange={(e) => {

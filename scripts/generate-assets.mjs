@@ -78,8 +78,8 @@ async function generateArchitectureImages() {
     <rect x="1" y="1" width="798" height="448" rx="15" fill="none" stroke="#334155" stroke-width="2"/>
 
     <!-- Header -->
-    <text x="40" y="55" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#f8fafc">Phishing Website Detection System</text>
-    <text x="40" y="80" font-family="Inter, sans-serif" font-size="13" fill="#94a3b8">End-to-End URL Safety &amp; Machine Learning Inference Pipeline</text>
+    <text x="40" y="55" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="22" fill="#f8fafc">Phishing Website Detection System</text>
+    <text x="40" y="80" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#94a3b8">End-to-End URL Safety &amp; Machine Learning Inference Pipeline</text>
 
     <!-- Accuracy Tag -->
     <rect x="630" y="35" width="130" height="36" rx="18" fill="rgba(16, 185, 129, 0.15)" stroke="#10b981" stroke-width="1.5"/>
@@ -89,10 +89,10 @@ async function generateArchitectureImages() {
     <g transform="translate(40, 130)" filter="url(#shadow)">
       <rect width="180" height="110" rx="12" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
       <rect x="12" y="12" width="32" height="32" rx="6" fill="url(#primary)"/>
-      <text x="28" y="34" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle">1</text>
-      <text x="54" y="33" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#f8fafc">URL Input</text>
-      <text x="16" y="68" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">• Chrome Extension</text>
-      <text x="16" y="88" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">• Web REST Endpoint</text>
+      <text x="28" y="34" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle">1</text>
+      <text x="54" y="33" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="600" font-size="15" fill="#f8fafc">URL Input</text>
+      <text x="16" y="68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">• Chrome Extension</text>
+      <text x="16" y="88" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">• Web REST Endpoint</text>
     </g>
 
     <!-- Arrow 1 -->
@@ -103,11 +103,11 @@ async function generateArchitectureImages() {
     <g transform="translate(290, 130)" filter="url(#shadow)">
       <rect width="210" height="110" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
       <rect x="12" y="12" width="32" height="32" rx="6" fill="url(#cyan)"/>
-      <text x="28" y="34" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle">2</text>
-      <text x="54" y="33" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#f8fafc">Feature Extraction</text>
-      <text x="16" y="68" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">• Lexical &amp; URL Length</text>
-      <text x="16" y="88" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">• SSL / DNS / Subdomains</text>
-      <text x="16" y="104" font-family="Inter, sans-serif" font-size="10" fill="#64748b">(30 distinct features)</text>
+      <text x="28" y="34" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle">2</text>
+      <text x="54" y="33" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="600" font-size="15" fill="#f8fafc">Feature Extraction</text>
+      <text x="16" y="68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">• Lexical &amp; URL Length</text>
+      <text x="16" y="88" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">• SSL / DNS / Subdomains</text>
+      <text x="16" y="104" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b">(30 distinct features)</text>
     </g>
 
     <!-- Arrow 2 -->
@@ -118,28 +118,28 @@ async function generateArchitectureImages() {
     <g transform="translate(570, 130)" filter="url(#shadow)">
       <rect width="190" height="110" rx="12" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
       <rect x="12" y="12" width="32" height="32" rx="6" fill="url(#purple)"/>
-      <text x="28" y="34" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle">3</text>
-      <text x="54" y="33" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#f8fafc">ML Ensemble</text>
-      <text x="16" y="68" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">• XGBoost / Random Forest</text>
-      <text x="16" y="88" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">• Pre-trained Scikit Model</text>
+      <text x="28" y="34" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle">3</text>
+      <text x="54" y="33" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="600" font-size="15" fill="#f8fafc">ML Ensemble</text>
+      <text x="16" y="68" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">• XGBoost / Random Forest</text>
+      <text x="16" y="88" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">• Pre-trained Scikit Model</text>
     </g>
 
     <!-- Bottom Flow: Result & Action -->
     <g transform="translate(40, 275)" filter="url(#shadow)">
       <rect width="720" height="135" rx="12" fill="#162032" stroke="#334155" stroke-width="1"/>
-      <text x="20" y="35" font-family="Inter, sans-serif" font-weight="600" font-size="14" fill="#38bdf8">Inference &amp; Response Layer</text>
+      <text x="20" y="35" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="600" font-size="14" fill="#38bdf8">Inference &amp; Response Layer</text>
 
       <rect x="20" y="55" width="210" height="60" rx="8" fill="#1e293b" stroke="#334155"/>
       <text x="35" y="80" font-family="JetBrains Mono, monospace" font-size="12" fill="#f8fafc">Flask REST Backend</text>
-      <text x="35" y="100" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">Sub-50ms Response Time</text>
+      <text x="35" y="100" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">Sub-50ms Response Time</text>
 
       <rect x="255" y="55" width="220" height="60" rx="8" fill="#1e293b" stroke="#334155"/>
       <text x="270" y="80" font-family="JetBrains Mono, monospace" font-size="12" fill="#f8fafc">Validation &amp; Metrics</text>
-      <text x="270" y="100" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">99.4% Precision / 99.7% Recall</text>
+      <text x="270" y="100" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">99.4% Precision / 99.7% Recall</text>
 
       <rect x="500" y="55" width="200" height="60" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
       <text x="515" y="80" font-family="JetBrains Mono, monospace" font-size="12" fill="#34d399">Real-Time Safe / Phish</text>
-      <text x="515" y="100" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">Browser Alert Notification</text>
+      <text x="515" y="100" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">Browser Alert Notification</text>
     </g>
   </svg>
   `;
@@ -169,8 +169,8 @@ async function generateArchitectureImages() {
     <rect x="1" y="1" width="798" height="448" rx="15" fill="none" stroke="#253550" stroke-width="2"/>
 
     <!-- Header -->
-    <text x="40" y="55" font-family="Inter, sans-serif" font-weight="700" font-size="22" fill="#f8fafc">ML Model Deployment on AWS</text>
-    <text x="40" y="80" font-family="Inter, sans-serif" font-size="13" fill="#94a3b8">Scalable Cloud Architecture: EC2 Compute, S3 Artifact Storage, IAM Security</text>
+    <text x="40" y="55" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="22" fill="#f8fafc">ML Model Deployment on AWS</text>
+    <text x="40" y="80" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#94a3b8">Scalable Cloud Architecture: EC2 Compute, S3 Artifact Storage, IAM Security</text>
 
     <!-- Cloud Boundary Box -->
     <rect x="40" y="110" width="720" height="300" rx="14" fill="#0f192b" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6,4"/>
@@ -179,9 +179,9 @@ async function generateArchitectureImages() {
     <!-- Client / Traffic -->
     <g transform="translate(60, 170)" filter="url(#shadow2)">
       <rect width="130" height="100" rx="10" fill="#1e2c44" stroke="#64748b"/>
-      <text x="65" y="38" font-family="Inter, sans-serif" font-weight="600" font-size="14" fill="#f8fafc" text-anchor="middle">Client App</text>
-      <text x="65" y="65" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">HTTPS / REST</text>
-      <text x="65" y="82" font-family="Inter, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">JSON Payload</text>
+      <text x="65" y="38" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="600" font-size="14" fill="#f8fafc" text-anchor="middle">Client App</text>
+      <text x="65" y="65" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">HTTPS / REST</text>
+      <text x="65" y="82" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">JSON Payload</text>
     </g>
 
     <!-- Arrow -->
@@ -192,11 +192,11 @@ async function generateArchitectureImages() {
     <g transform="translate(270, 160)" filter="url(#shadow2)">
       <rect width="230" height="130" rx="12" fill="#1e2c44" stroke="#f97316" stroke-width="1.8"/>
       <rect x="14" y="14" width="30" height="30" rx="6" fill="url(#orange)"/>
-      <text x="29" y="35" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">EC2</text>
-      <text x="56" y="34" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#f8fafc">AWS EC2 Instance</text>
-      <text x="18" y="72" font-family="Inter, sans-serif" font-size="11" fill="#cbd5e1">• Flask REST Prediction Service</text>
-      <text x="18" y="92" font-family="Inter, sans-serif" font-size="11" fill="#cbd5e1">• Gunicorn + Nginx Proxy</text>
-      <text x="18" y="112" font-family="Inter, sans-serif" font-size="11" fill="#cbd5e1">• Systemd Daemon Auto-restart</text>
+      <text x="29" y="35" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">EC2</text>
+      <text x="56" y="34" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="600" font-size="15" fill="#f8fafc">AWS EC2 Instance</text>
+      <text x="18" y="72" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1">• Flask REST Prediction Service</text>
+      <text x="18" y="92" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1">• Gunicorn + Nginx Proxy</text>
+      <text x="18" y="112" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1">• Systemd Daemon Auto-restart</text>
     </g>
 
     <!-- Bi-directional connection to S3 -->
@@ -207,18 +207,18 @@ async function generateArchitectureImages() {
     <g transform="translate(570, 160)" filter="url(#shadow2)">
       <rect width="170" height="130" rx="12" fill="#1e2c44" stroke="#38bdf8" stroke-width="1.5"/>
       <rect x="14" y="14" width="30" height="30" rx="6" fill="url(#awsBlue)"/>
-      <text x="29" y="35" font-family="Inter, sans-serif" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">S3</text>
-      <text x="54" y="34" font-family="Inter, sans-serif" font-weight="600" font-size="15" fill="#f8fafc">Amazon S3</text>
-      <text x="16" y="72" font-family="Inter, sans-serif" font-size="11" fill="#cbd5e1">• Model Artifacts</text>
-      <text x="16" y="92" font-family="Inter, sans-serif" font-size="11" fill="#cbd5e1">• Versioned Joblib</text>
-      <text x="16" y="112" font-family="Inter, sans-serif" font-size="11" fill="#cbd5e1">• Encrypted at Rest</text>
+      <text x="29" y="35" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">S3</text>
+      <text x="54" y="34" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="600" font-size="15" fill="#f8fafc">Amazon S3</text>
+      <text x="16" y="72" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1">• Model Artifacts</text>
+      <text x="16" y="92" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1">• Versioned Joblib</text>
+      <text x="16" y="112" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#cbd5e1">• Encrypted at Rest</text>
     </g>
 
     <!-- IAM Security Layer Bottom -->
     <g transform="translate(60, 315)">
       <rect width="680" height="75" rx="8" fill="#142137" stroke="#475569" stroke-width="1"/>
       <text x="20" y="28" font-family="JetBrains Mono, monospace" font-size="12" fill="#fbbf24">🔒 AWS IAM &amp; Security Layer</text>
-      <text x="20" y="52" font-family="Inter, sans-serif" font-size="11" fill="#94a3b8">
+      <text x="20" y="52" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" fill="#94a3b8">
         Least-privilege EC2 Role with s3:GetObject only • Scoped Security Groups (Port 80/443 strictly) • CloudWatch Logs
       </text>
     </g>
@@ -228,11 +228,11 @@ async function generateArchitectureImages() {
   fs.writeFileSync(path.join(projectsDir, 'phishing-detection-arch.svg'), phishingSvg);
   fs.writeFileSync(path.join(projectsDir, 'ml-aws-deployment-arch.svg'), awsSvg);
 
-  await sharp(Buffer.from(phishingSvg))
+  await sharp(Buffer.from(phishingSvg), { density: 144 })
     .webp({ quality: 90 })
     .toFile(path.join(projectsDir, 'phishing-detection-arch.webp'));
 
-  await sharp(Buffer.from(awsSvg))
+  await sharp(Buffer.from(awsSvg), { density: 144 })
     .webp({ quality: 90 })
     .toFile(path.join(projectsDir, 'ml-aws-deployment-arch.webp'));
 

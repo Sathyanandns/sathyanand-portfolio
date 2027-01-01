@@ -1,5 +1,6 @@
 import { useInView } from '../hooks/useInView';
 import { teamQualities } from '../data/skills';
+import Languages from './Languages';
 import {
   Lightbulb,
   MessageCircle,
@@ -58,6 +59,8 @@ export default function TeamQualities() {
             </div>
           ))}
         </div>
+
+        <Languages />
       </div>
     </section>
   );
